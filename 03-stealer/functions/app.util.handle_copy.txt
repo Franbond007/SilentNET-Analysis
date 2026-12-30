@@ -1,0 +1,303 @@
+MODULE app.util.handle_copy
+===========================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION get_processes_by_name   (address 0x11e6a0, 3672 bytes)
+Developer description: Get all PIDs for processes with given executable name.
+
+  'lower'
+  'kernel32'
+  'CreateToolhelp32Snapshot'
+  'TH32CS_SNAPPROCESS'
+  'PROCESSENTRY32W'
+  'sizeof'
+  'PROCESSENTRY32W'
+  'dwSize'
+  'kernel32'
+  'Process32FirstW'
+  'byref'
+  'szExeFile'
+  'lower'
+  'th32ProcessID'
+  'Process32NextW'
+  'byref'
+  'kernel32'
+  'CloseHandle'
+  'kernel32'
+  'CloseHandle'
+
+----------------------------------------------------------------------
+FUNCTION kill_process_by_name   (address 0x11f500, 3978 bytes)
+Developer description: Kill all processes with given executable name.
+
+  'get_processes_by_name'
+  'OpenProcess'
+  'PROCESS_TERMINATE'
+  'TerminateProcess'
+  'CloseHandle'
+  'PROCESS_TERMINATE'
+  'killed'
+  'kernel32'
+  'Killed processes'
+  'name='
+  ' count='
+  'killed'
+  '/'
+
+----------------------------------------------------------------------
+FUNCTION _dos_path_to_nt_path   (address 0x120490, 1525 bytes)
+Developer description: Convert DOS path (C:\\...) to NT path (\\Device\\HarddiskVolume1\\...).
+
+  ':'
+  slice(0, 2, None)
+  (260)
+  'create_unicode_buffer'
+  'kernel32'
+  260
+  'QueryDosDeviceW'
+  'value'
+  slice(2, None, None)
+
+----------------------------------------------------------------------
+FUNCTION _query_system_handles   (address 0x120a90, 3367 bytes)
+Developer description: Query all system handles.
+
+  'create_string_buffer'
+  (33554432)
+  'ULONG'
+  'ntdll'
+  'NtQuerySystemInformation'
+  'SystemExtendedHandleInformation'
+  33554432
+  'byref'
+  'STATUS_SUCCESS'
+  'STATUS_INFO_LENGTH_MISMATCH'
+  'value'
+  'raw'
+  'value'
+  'Query system handles failed'
+
+----------------------------------------------------------------------
+FUNCTION _open_process_for_dup   (address 0x1217c0, 2530 bytes)
+Developer description: Open a process with PROCESS_DUP_HANDLE access.
+
+  'HANDLE'
+  'OBJECT_ATTRIBUTES'
+  'sizeof'
+  'OBJECT_ATTRIBUTES'
+  'Length'
+  'CLIENT_ID'
+  'UniqueProcess'
+  'ntdll'
+  'NtOpenProcess'
+  'byref'
+  'PROCESS_DUP_HANDLE'
+  'byref'
+  'STATUS_SUCCESS'
+  'value'
+
+----------------------------------------------------------------------
+FUNCTION _duplicate_handle   (address 0x1221b0, 2030 bytes)
+Developer description: Duplicate a handle from source process to current process.
+
+  'HANDLE'
+  'kernel32'
+  'GetCurrentProcess'
+  'ntdll'
+  'NtDuplicateObject'
+  'byref'
+  'DUPLICATE_SAME_ACCESS'
+  'STATUS_SUCCESS'
+  'value'
+
+----------------------------------------------------------------------
+FUNCTION _get_handle_name   (address 0x1229a0, 2227 bytes)
+Developer description: Get the NT object name for a handle with timeout to avoid pipe hangs.
+
+  {'name': None}
+  '_get_handle_name.<locals>.query'
+  'query'
+  'threading'
+  'Thread'
+  ('target', 'daemon')
+  'start'
+  'join'
+  1000.0
+  ('timeout')
+  'is_alive'
+  'name'
+
+----------------------------------------------------------------------
+FUNCTION query   (address 0x123260, 4390 bytes)
+
+  'create_string_buffer'
+  (4096)
+  'ULONG'
+  'ntdll'
+  'NtQueryObject'
+  'handle'
+  'ObjectNameInformation'
+  4096
+  'byref'
+  'STATUS_SUCCESS'
+  'OBJECT_NAME_INFORMATION'
+  'from_buffer_copy'
+  'raw'
+  'Name'
+  'Length'
+  'Name'
+  'Buffer'
+  'wstring_at'
+  'Name'
+  'Buffer'
+  'Name'
+  'Length'
+  2
+  'result'
+  'name'
+
+----------------------------------------------------------------------
+FUNCTION _get_file_size   (address 0x124390, 2436 bytes)
+Developer description: Get file size via handle.
+
+  'IO_STATUS_BLOCK'
+  'FILE_STANDARD_INFORMATION'
+  'ntdll'
+  'NtQueryInformationFile'
+  'byref'
+  'sizeof'
+  'FileStandardInformation'
+  'STATUS_SUCCESS'
+  'EndOfFile'
+
+----------------------------------------------------------------------
+FUNCTION _read_file_via_handle   (address 0x124d20, 2136 bytes)
+Developer description: Read entire file contents through a handle.
+
+  'create_string_buffer'
+  'IO_STATUS_BLOCK'
+  (0)
+  'LARGE_INTEGER'
+  'ntdll'
+  'NtReadFile'
+  'byref'
+  'STATUS_SUCCESS'
+  'raw'
+  'Information'
+
+----------------------------------------------------------------------
+FUNCTION is_file_locked   (address 0x125580, 2385 bytes)
+Developer description: Check if a file is locked by another process.
+
+  'rb'
+  (1)
+  'read'
+
+----------------------------------------------------------------------
+FUNCTION _try_handle_dup_copy   (address 0x125ee0, 16136 bytes)
+Developer description: Try to copy file using handle duplication from browser processes.
+
+  '_dos_path_to_nt_path'
+  'lower'
+  '\\opera gx stable\\'
+  '\\opera stable\\'
+  '\\user data\\'
+  'find'
+  '\\'
+  'lower'
+  'kernel32'
+  'GetCurrentProcessId'
+  '_query_system_handles'
+  'from_bytes'
+  slice(0, 8, None)
+  'little'
+  'sizeof'
+  'SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX'
+  16
+  'SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX'
+  'from_buffer_copy'
+  'UniqueProcessId'
+  'HandleValue'
+  '_get_handle_name'
+  'kernel32'
+  'CloseHandle'
+  'lower'
+  'markers'
+  'find'
+  'target_suffix'
+  'endswith'
+  'target_suffix'
+  '_get_file_size'
+  104857600
+  '_read_file_via_handle'
+  'wb'
+  'write'
+  'kernel32'
+  'CloseHandle'
+  '_open_process_for_dup'
+  'kernel32'
+  'CloseHandle'
+  'kernel32'
+  'CloseHandle'
+  'values'
+  'kernel32'
+  'CloseHandle'
+  '_duplicate_handle'
+  'process_cache'
+  'values'
+  'kernel32'
+  'CloseHandle'
+  'process_cache'
+  'kernel32'
+  'CloseHandle'
+  'Handle dup copy failed'
+
+----------------------------------------------------------------------
+FUNCTION copy_browser_file   (address 0x129df0, 9861 bytes)
+Developer description: Copy a browser file to destination, handling locks. Strategy: 1. Try direct copy 2. If locked, try handle duplication 3. If that fails, kill browser and copy Returns True if copy succeeded.
+
+  'File not found'
+  'path='
+  'is_file_locked'
+  'shutil'
+  'copy2'
+  'Direct copy'
+  'src='
+  'Direct copy failed'
+  'error='
+  'get_processes_by_name'
+  'Trying handle dup'
+  'browser='
+  ' pids='
+  '_try_handle_dup_copy'
+  'Handle dup copy'
+  'src='
+  'Killing browser'
+  'browser='
+  'kill_process_by_name'
+  'time'
+  (0.5)
+  'sleep'
+  'shutil'
+  'copy2'
+  'Post-kill copy'
+  'src='
+  'All copy strategies failed'
+  'src='
+  ' error='
+
+----------------------------------------------------------------------
+FUNCTION get_temp_copy   (address 0x12c480, 4147 bytes)
+Developer description: Get a temporary copy of a browser file. Returns path to temp file or None if failed.
+
+  'tempfile'
+  'mkstemp'
+  ('suffix')
+  'close'
+  'copy_browser_file'
+  'unlink'
+  'Temp copy failed'

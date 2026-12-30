@@ -1,0 +1,57 @@
+MODULE app.trace
+================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _ts   (address 0x108b10, 1004 bytes)
+Developer description: Elapsed ms since start.
+
+  'time'
+  '_START'
+  1000
+  '05d'
+
+----------------------------------------------------------------------
+FUNCTION t   (address 0x108f00, 3055 bytes)
+Developer description: Trace point. Prints cryptic output and appends to log file.
+
+  '['
+  '_ts'
+  '] '
+  ' :: '
+  'print'
+  '_LOG_FILE'
+  'utf-8'
+  'a'
+  'write'
+  '\n'
+
+----------------------------------------------------------------------
+FUNCTION x   (address 0x109af0, 3055 bytes)
+Developer description: Error trace. Prefixed with X.
+
+  '['
+  '_ts'
+  '] X:'
+  ' !! '
+  'print'
+  '_LOG_FILE'
+  'utf-8'
+  'a'
+  'write'
+  '\n'
+
+----------------------------------------------------------------------
+FUNCTION clear   (address 0x10a6e0, 2144 bytes)
+Developer description: Clear log file on fresh start.
+
+  '_LOG_FILE'
+  'utf-8'
+  'w'
+  'write'
+  '=== '
+  'time'
+  ' ===\n'

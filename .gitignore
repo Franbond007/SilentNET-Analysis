@@ -1,0 +1,10 @@
+# Never commit malware samples or unpacked payloads
+*.jar
+*.class
+*.png
+*.zip
+*.exe
+*.dll
+*.pyd
+*.bin
+*.GESPERRT

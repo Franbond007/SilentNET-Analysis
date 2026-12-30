@@ -1,0 +1,118 @@
+MODULE app.util.pipe
+====================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION setup_pipe   (address 0x137380, 4704 bytes)
+Developer description: Create a named pipe for communication with injected DLL.
+
+  '\\\\.\\pipe\\'
+  'kernel32'
+  'CreateNamedPipeW'
+  'PIPE_ACCESS_DUPLEX'
+  'PIPE_TYPE_BYTE'
+  'PIPE_ACCESS_DUPLEX'
+  'PIPE_TYPE_BYTE'
+  'PIPE_READMODE_BYTE'
+  'PIPE_TYPE_BYTE'
+  'PIPE_READMODE_BYTE'
+  'PIPE_WAIT'
+  65536
+  'INVALID_HANDLE_VALUE'
+  'kernel32'
+  'GetLastError'
+  'CreateNamedPipe failed'
+  'error='
+  'Pipe created'
+  'name='
+  'HANDLE'
+
+----------------------------------------------------------------------
+FUNCTION decrypt_key   (address 0x1385e0, 3241 bytes)
+Developer description: Send encrypted key to DLL via pipe and receive decrypted key.
+
+  'threading'
+  {'result': None, 'error': None}
+  'decrypt_key.<locals>.pipe_operation'
+  'pipe_operation'
+  'Thread'
+  ('target')
+  'start'
+  'join'
+  1000.0
+  ('timeout')
+  'is_alive'
+  'Pipe operation timeout'
+  'timeout='
+  'ms'
+  'error'
+  'Pipe operation failed'
+  'error'
+  'result'
+
+----------------------------------------------------------------------
+FUNCTION pipe_operation   (address 0x139290, 8463 bytes)
+
+  'struct'
+  'pack'
+  'encrypted_key'
+  '<I'
+  'encrypted_key'
+  'kernel32'
+  'ConnectNamedPipe'
+  'pipe'
+  'kernel32'
+  'GetLastError'
+  'ERROR_PIPE_CONNECTED'
+  'ConnectNamedPipe error='
+  'result_holder'
+  'error'
+  'DWORD'
+  'kernel32'
+  'WriteFile'
+  'pipe'
+  'byref'
+  'kernel32'
+  'GetLastError'
+  'WriteFile error='
+  'result_holder'
+  'error'
+  'Key sent'
+  'bytes='
+  'value'
+  (4096)
+  'create_string_buffer'
+  'DWORD'
+  'kernel32'
+  'ReadFile'
+  'pipe'
+  4096
+  'byref'
+  'kernel32'
+  'GetLastError'
+  'ReadFile error='
+  'result_holder'
+  'error'
+  'raw'
+  'value'
+  'decode'
+  ('ascii')
+  'strip'
+  'result_holder'
+  'result'
+  'Key received'
+  'len='
+  'result_holder'
+  'result'
+  'result_holder'
+  'error'
+
+----------------------------------------------------------------------
+FUNCTION close_pipe   (address 0x13b3a0, 607 bytes)
+Developer description: Close a named pipe handle.
+
+  'kernel32'
+  'CloseHandle'

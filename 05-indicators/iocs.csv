@@ -1,0 +1,30 @@
+type,value,description
+sha256,ee279107139004d4293105b63ddbca9d67e0efcd2fe5b7b1503083c4c93f9c51,mod.jar (stage 1 loader)
+md5,d0041b70843357abfcd2430380ac7f92,mod.jar (stage 1 loader)
+sha256,a98a739eab9112eca2913721d1197ba484d641ecee8415bdb6fd7cd3bd0f7882,PNG container
+sha256,7be069511771431c87f2def887f0dd73b4d92856dfc97a9e3c2cb0987941cb13,ZIP archive hidden in the PNG
+sha256,d9a435d161e1809c2c6602cd21a17f0f52b115d9d6dc399f74e091068188f87b,app.pyd (stealer)
+sha256,cea0f9da75d4dad66cd2714819e54681d1d2297f59814a6fe8439060a9193ca7,Browser DLL embedded in app.pyd
+domain,thisisafalsepositive[.]st,C2 domain returned by the contract on 2026-12-30
+domain,sltnnt[.]ru,Fallback C2 domain in app.pyd
+polygon_contract,0x9c0a507300fd902787bb193d80fca5ce6e1bff9a,Smart contract that stores the C2 domain
+function_selector,0xce6d41de,Contract function called by the malware
+url_path,/shard/prefireMc,Minecraft token upload
+url_path,/shard/submitMinecraftLog,Minecraft log upload
+url_path,/shard/submitData,Stolen data upload
+url_path,/shard/submitFile,Stolen file upload
+url_path,/shard/submitLogs,Stealer log upload
+url_path,/cdn/v2/9f4e7a2c1b8d.png,PNG container download
+url_path,/cdn/b7e2f1d9c3a6,Stage 3 requirements.txt
+url_path,/cdn/e/d6c9a4e1f7b3,Stage 3 main.py (encrypted)
+url_path,/cdn/e/a1f8d3b7c2e9,Stage 3 app.pyd (encrypted)
+http_header,X-Edge-Cache-Revalidate: stale-if-error,Sent with C2 uploads
+http_header,X-Runtime-Env: jre-embedded,Sent with C2 uploads
+http_header,x-cdn-origin-verify: trusted-upstream,Sent with stage 3 downloads
+path,%LOCALAPPDATA%\Microsoft\Windows\NtProfileIndex,Stage 2 folder
+path,%LOCALAPPDATA%\Microsoft\Windows\NtProfileIndex\_spawn.log,Loader log
+path,%LOCALAPPDATA%\Microsoft\Windows\NtProfileIndex\_stealer.log,Stealer output
+path,%LOCALAPPDATA%\Microsoft\Windows\IManagementEngine,Stage 3 folder
+path,%TEMP%\svchost_d.log,Stealer trace log
+local_port,127.0.0.1:62143,Stage 3 status port
+build_id,81061a56-e4fc-46e7-87a0-44d34eb9f21a,Customer or build ID in mod.jar

@@ -1,0 +1,238 @@
+MODULE app.handlers.system_info
+===============================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _run_with_timeout   (address 0xd20a0, 5715 bytes)
+Developer description: Run a function with a timeout, return default on failure.
+
+  'ThreadPoolExecutor'
+  (1)
+  ('max_workers')
+  'submit'
+  'result'
+  '_TIMEOUT'
+  ('timeout')
+  'FuturesTimeoutError'
+  '__name__'
+  ' timeout'
+  'Operation exceeded '
+  '_TIMEOUT'
+  's timeout'
+  '__name__'
+  ' failed'
+
+----------------------------------------------------------------------
+FUNCTION _get_username   (address 0xd3700, 793 bytes)
+
+  '_get_username.<locals>.inner'
+  'inner'
+  '_run_with_timeout'
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd3a20, 912 bytes)
+
+  'environ'
+  'get'
+  'USERNAME'
+  'environ'
+  'get'
+  ('USER', 'Unknown')
+
+----------------------------------------------------------------------
+FUNCTION _get_pc_name   (address 0xd3db0, 793 bytes)
+
+  '_get_pc_name.<locals>.inner'
+  'inner'
+  '_run_with_timeout'
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd40d0, 928 bytes)
+
+  'environ'
+  'get'
+  'COMPUTERNAME'
+  'platform'
+  'node'
+  'Unknown'
+
+----------------------------------------------------------------------
+FUNCTION _get_windows_version   (address 0xd4470, 793 bytes)
+
+  '_get_windows_version.<locals>.inner'
+  'inner'
+  '_run_with_timeout'
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd4790, 4112 bytes)
+
+  'winreg'
+  'platform'
+  'system'
+  'Windows'
+  'Unknown'
+  'OpenKey'
+  'HKEY_LOCAL_MACHINE'
+  'SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'
+  'CurrentBuildNumber'
+  'QueryValueEx'
+  'ProductName'
+  'QueryValueEx'
+  22000
+  10
+  11
+  'lower'
+  'enterprise'
+  'Enterprise'
+  'education'
+  'Education'
+  'pro'
+  'Pro'
+  'home'
+  'Home'
+  'Unknown'
+  'Windows '
+  ' ('
+  ')'
+  'Windows (Unknown)'
+
+----------------------------------------------------------------------
+FUNCTION _get_cpu   (address 0xd57a0, 1969 bytes)
+
+  '_get_cpu.<locals>.inner'
+  'inner'
+  'Getting CPU'
+  'Querying Win32_Processor via WMI'
+  '_run_with_timeout'
+  'CPU retrieved'
+  'cpu='
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd5f60, 2061 bytes)
+
+  'gc'
+  'pythoncom'
+  'wmi'
+  'CoInitialize'
+  'WMI'
+  'Win32_Processor'
+  'Name'
+  'strip'
+  'Unknown'
+  'collect'
+  'CoUninitialize'
+
+----------------------------------------------------------------------
+FUNCTION _get_gpu   (address 0xd6770, 1969 bytes)
+
+  '_get_gpu.<locals>.inner'
+  'inner'
+  'Getting GPU'
+  'Querying Win32_VideoController via WMI'
+  '_run_with_timeout'
+  'GPU retrieved'
+  'gpu='
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd6f30, 6897 bytes)
+
+  'gc'
+  'pythoncom'
+  'wmi'
+  'CoInitialize'
+  'WMI'
+  'Win32_VideoController'
+  'collect'
+  'Unknown'
+  'Name'
+  'upper'
+  ('RTX', 'GTX', 'QUADRO', 'TESLA')
+  '_get_gpu.<locals>.inner.<locals>.<genexpr>'
+  '<genexpr>'
+  'Name'
+  'strip'
+  'Name'
+  'upper'
+  'RADEON'
+  'RADEON GRAPHICS'
+  'RADEON VEGA'
+  ('RX ', 'R9 ', 'R7 ', 'R5 ')
+  '_get_gpu.<locals>.inner.<locals>.<genexpr>'
+  '<genexpr>'
+  'Name'
+  'strip'
+  'Name'
+  'upper'
+  'ARC'
+  'INTEL'
+  'Name'
+  'strip'
+  'Name'
+  'strip'
+  'Unknown'
+  'collect'
+  'CoUninitialize'
+
+----------------------------------------------------------------------
+FUNCTION <genexpr>   (address 0xd8a30, 1422 bytes)
+
+  'name'
+
+----------------------------------------------------------------------
+FUNCTION <genexpr>   (address 0xd8fc0, 1422 bytes)
+
+  'name'
+
+----------------------------------------------------------------------
+FUNCTION _get_ram   (address 0xd9550, 1969 bytes)
+
+  '_get_ram.<locals>.inner'
+  'inner'
+  'Getting RAM'
+  'Querying virtual_memory via psutil'
+  '_run_with_timeout'
+  'RAM retrieved'
+  'ram='
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd9d10, 1370 bytes)
+
+  'psutil'
+  'virtual_memory'
+  'total'
+  1048576
+  1024
+  ' GB ('
+  ' MB)'
+
+----------------------------------------------------------------------
+FUNCTION get_system_info   (address 0xda270, 5332 bytes)
+Developer description: Collect all system information. Each operation is fail-safe with 3s timeout.
+
+  ('si0', 'collect')
+  'Collecting system info'
+  'Starting system info collection'
+  ('si1', 'usr')
+  '_get_username'
+  ('si2', 'pc')
+  '_get_pc_name'
+  ('si3', 'os')
+  '_get_windows_version'
+  ('si4', 'cpu')
+  '_get_cpu'
+  ('si5', 'gpu')
+  '_get_gpu'
+  ('si6', 'ram')
+  '_get_ram'
+  'username'
+  'pcName'
+  'osVersion'
+  'cpu'
+  'gpu'
+  'ram'
+  ('si9', 'ok')
+  'System info complete'
+  'collected='

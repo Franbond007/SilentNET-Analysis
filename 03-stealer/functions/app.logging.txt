@@ -1,0 +1,51 @@
+MODULE app.logging
+==================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION __init__   (address 0xec360, 1392 bytes)
+
+  'title'
+  'description'
+  'author'
+  'log_type'
+  'time'
+  1000
+  'timestamp'
+
+----------------------------------------------------------------------
+FUNCTION to_dict   (address 0xec8d0, 943 bytes)
+
+  'title'
+  'description'
+  'author'
+  'log_type'
+  'logType'
+  'value'
+  'timestamp'
+
+----------------------------------------------------------------------
+FUNCTION add   (address 0xecc80, 1275 bytes)
+
+  '_sanitize'
+  '_logs'
+  'append'
+  'HitLog'
+
+----------------------------------------------------------------------
+FUNCTION _sanitize   (address 0xed180, 1809 bytes)
+
+  're'
+  ' '
+  '[\\r\\n\\t\\x00-\\x1f\\x7f]'
+  'sub'
+  'MAX_DESCRIPTION_LENGTH'
+
+----------------------------------------------------------------------
+FUNCTION get_logs   (address 0xed8a0, 1650 bytes)
+
+  '_logs'
+  'to_dict'

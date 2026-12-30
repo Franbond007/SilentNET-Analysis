@@ -1,0 +1,75 @@
+MODULE app.util.crypto
+======================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION dpapi_decrypt   (address 0x10d140, 4852 bytes)
+Developer description: Decrypt data using Windows DPAPI.
+
+  'win32crypt'
+  slice(None, 5, None)
+  'DPAPI_PREFIX'
+  slice(5, None, None)
+  'DPAPI decrypt'
+  'Decrypting '
+  ' bytes'
+  'CryptUnprotectData'
+  'cr.dp'
+  'ok.'
+  'cr.dp'
+  slice(None, 20, None)
+  'DPAPI decrypt failed'
+  b''
+
+----------------------------------------------------------------------
+FUNCTION dpapi_decrypt_with_entropy   (address 0x10e440, 2578 bytes)
+Developer description: Decrypt data using Windows DPAPI with entropy parameter.
+
+  'win32crypt'
+  'CryptUnprotectData'
+
+----------------------------------------------------------------------
+FUNCTION get_browser_dpapi_master_key   (address 0x10ee60, 6614 bytes)
+
+  'Getting master key'
+  'Reading '
+  'utf-8'
+  'r'
+  'json'
+  'load'
+  'local_state'
+  'os_crypt'
+  'encrypted_key'
+  'base64'
+  'b64decode'
+  'Master key extracted'
+  'Base64 decoded, decrypting with DPAPI'
+  'dpapi_decrypt'
+  'cr.mk'
+  'ok.'
+  'cr.mk'
+  slice(None, 20, None)
+  'Get master key failed'
+  b''
+
+----------------------------------------------------------------------
+FUNCTION gcm_decrypt   (address 0x110840, 3085 bytes)
+Developer description: Decrypt AES-GCM encrypted data (Chrome/Discord format).
+
+  ('AES')
+  'Crypto.Cipher'
+  'AES'
+  slice(3, 15, None)
+  slice(15, None, None)
+  'new'
+  'MODE_GCM'
+  ('nonce')
+  'decrypt_and_verify'
+  slice(None, -16, None)
+  slice(-16, None, None)
+  'cr.gcm'
+  slice(None, 15, None)
+  'GCM decrypt failed'

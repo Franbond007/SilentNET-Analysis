@@ -1,0 +1,55 @@
+MODULE app.handlers.screenshot
+==============================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION take_screenshot   (address 0xce320, 7867 bytes)
+Developer description: Capture screen and return as base64 JPEG. Returns empty string on failure.
+
+  'take_screenshot.<locals>.inner'
+  'inner'
+  ('sc0', 'grab')
+  'Capturing screenshot'
+  'Starting screen capture'
+  'ThreadPoolExecutor'
+  (1)
+  ('max_workers')
+  'submit'
+  'result'
+  '_TIMEOUT'
+  ('timeout')
+  'sc1'
+  'ok.'
+  1024
+  'k'
+  'Screenshot captured'
+  'size='
+  ' bytes (b64)'
+  'FuturesTimeoutError'
+  ('sc.to')
+  'Screenshot timeout'
+  'Exceeded '
+  '_TIMEOUT'
+  's timeout'
+  'sc.ex'
+  slice(None, 20, None)
+  'Screenshot failed'
+
+----------------------------------------------------------------------
+FUNCTION inner   (address 0xd01e0, 2031 bytes)
+
+  ('ImageGrab')
+  'PIL'
+  'ImageGrab'
+  'grab'
+  'BytesIO'
+  'save'
+  {'format': 'JPEG', 'quality': 85}
+  'base64'
+  'b64encode'
+  'getvalue'
+  'decode'
+  ('utf-8')

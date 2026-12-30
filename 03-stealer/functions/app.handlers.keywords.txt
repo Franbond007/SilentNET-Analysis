@@ -1,0 +1,99 @@
+MODULE app.handlers.keywords
+============================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _matches_keyword   (address 0xb64a0, 1600 bytes)
+Developer description: Check if filename contains any keyword.
+
+  'lower'
+  '_KEYWORDS'
+
+----------------------------------------------------------------------
+FUNCTION _has_valid_extension   (address 0xb6ae0, 2176 bytes)
+Developer description: Check if file has an allowed extension.
+
+  'splitext'
+  'lower'
+  '_EXTENSIONS'
+
+----------------------------------------------------------------------
+FUNCTION get_keyword_files   (address 0xb7360, 21050 bytes)
+Developer description: Collect files matching keywords from user folders.
+
+  ('kw0', 'scan')
+  'time'
+  '_SEARCH_PATHS'
+  'used_names'
+  'split'
+  ('\\')
+  slice(None, 8, None)
+  'kw1'
+  'time'
+  'walk'
+  'time'
+  'lower'
+  frozenset('cache', 'tmp', '__pycache__', '.git', 'venv', '.cache', 'node_modules', 'temp')
+  slice(None, None, None)
+  'time'
+  'join'
+  'getsize'
+  '_MAX_FILE_SIZE'
+  slice(None, 10, None)
+  'kw.big'
+  ':'
+  1024
+  'M'
+  'splitext'
+  '_'
+  'KEYWORD'
+  ('path')
+  'ready_for_upload'
+  slice(None, 12, None)
+  'kw2'
+  'Collected '
+  'path='
+  ' size='
+  'files'
+  'HitFileCategory'
+  'HitFile'
+  'used_names'
+  '_matches_keyword'
+  '_has_valid_extension'
+  '_TIMEOUT_PER_FOLDER'
+  'time'
+  '_MAX_FILES_PER_FOLDER'
+  'folder_file_count'
+  'kw.mx'
+  '.n'
+  'Folder max files: '
+  'count='
+  '_MAX_FILES_PER_FOLDER'
+  'folder_file_count'
+  'kw.to'
+  '.'
+  'time'
+  's'
+  'Folder timeout: '
+  'elapsed='
+  'time'
+  's'
+  '_TIMEOUT_PER_FOLDER'
+  'time'
+  'kw.err'
+  ':'
+  slice(None, 15, None)
+  'Search error in '
+  'time'
+  'kw9'
+  'n'
+  'files'
+  '.t'
+  's'
+  'Keyword files collected'
+  'count='
+  ' elapsed='
+  's'

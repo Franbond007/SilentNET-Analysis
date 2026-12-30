@@ -1,0 +1,76 @@
+MODULE app.contract
+===================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _decode_abi_string   (address 0x21310, 3231 bytes)
+Developer description: Decode ABI-encoded string from eth_call response.
+
+  'startswith'
+  ('0x')
+  slice(2, None, None)
+  slice(64, 128, None)
+  16
+  2
+  128
+  'fromhex'
+  'decode'
+  ('utf-8')
+  'ABI decode failed'
+
+----------------------------------------------------------------------
+FUNCTION fetch_domain   (address 0x21fb0, 9682 bytes)
+Developer description: Fetch domain from Polygon smart contract, fallback to backup domain.
+
+  ('ct0', 'fetch')
+  'json'
+  'dumps'
+  'jsonrpc'
+  '2.0'
+  'eth_call'
+  'method'
+  'params'
+  'to'
+  'CONTRACT_ADDRESS'
+  'data'
+  'FUNCTION_SELECTOR'
+  'latest'
+  'id'
+  'encode'
+  ('utf-8')
+  {'Content-Type': 'application/json'}
+  'RPC_ENDPOINTS'
+  'urllib'
+  'request'
+  'Request'
+  'headers'
+  'POST'
+  ('data', 'headers', 'method')
+  'urllib'
+  'request'
+  'urlopen'
+  {'timeout': 5}
+  'json'
+  'loads'
+  'read'
+  'decode'
+  ('utf-8')
+  'result'
+  '0x'
+  '_decode_abi_string'
+  'result'
+  'ct1'
+  'ok.'
+  'Domain resolved'
+  'domain='
+  ' endpoint='
+  'RPC endpoint '
+  ' failed'
+  slice(None, 30, None)
+  ('ct2', 'fallback')
+  'Using fallback domain'
+  'domain='
+  'FALLBACK_DOMAIN'

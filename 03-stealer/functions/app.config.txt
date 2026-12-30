@@ -1,0 +1,127 @@
+MODULE app.config
+=================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION init   (address 0x1bd00, 14632 bytes)
+
+  ('c0', 'arg.parse')
+  'Parsing arguments'
+  'Starting argument parser initialization'
+  'argparse'
+  'ArgumentParser'
+  'add_argument'
+  ('-u', '--user-id', '4015d0e9-4cab-4ac1-8dfd-5ee8f283bca1')
+  ('default')
+  'add_argument'
+  ('--host', False, '')
+  ('required', 'default')
+  'add_argument'
+  ('--env', 'prod')
+  ('default')
+  'add_argument'
+  ('--prefireId', None)
+  ('default')
+  'add_argument'
+  ('--mcInfo', None)
+  ('default')
+  'add_argument'
+  ('--tag', None)
+  ('default')
+  'add_argument'
+  ('--dk', None)
+  ('default')
+  'parse_args'
+  'user_id'
+  'USER_ID'
+  'env'
+  'ENV'
+  'prefireId'
+  'PREFIRE_ID'
+  'tag'
+  'TAG'
+  'dk'
+  'hashlib'
+  'sha256'
+  'dk'
+  'encode'
+  'hexdigest'
+  '_DEBUG_KEY_HASH'
+  'DEBUG_DUMP'
+  'c1'
+  'e:'
+  'ENV'
+  slice(None, 3, None)
+  '.d:'
+  'DEBUG_DUMP'
+  'contract'
+  'fetch_domain'
+  'API_HOST'
+  'c2'
+  'host.'
+  'API_HOST'
+  slice(None, 8, None)
+  'DEBUG_DUMP'
+  ('c2.1', 'dbg.mode')
+  'DEBUG DUMP MODE'
+  'Data will be dumped locally, not sent to server'
+  'Config loaded'
+  'user_id='
+  'USER_ID'
+  ', host='
+  'API_HOST'
+  ', env='
+  'ENV'
+  ', debug='
+  'DEBUG_DUMP'
+  'PREFIRE_ID'
+  'c4'
+  'pf:'
+  'PREFIRE_ID'
+  slice(None, 8, None)
+  'Prefire mode'
+  'prefireId='
+  'PREFIRE_ID'
+  'TAG'
+  'c4.1'
+  'tag:'
+  'TAG'
+  slice(None, 8, None)
+  'Tag set'
+  'tag='
+  'TAG'
+  'mcInfo'
+  'base64'
+  'b64decode'
+  'mcInfo'
+  'decode'
+  ('utf-8')
+  'json'
+  'loads'
+  'MC_INFO'
+  'c5'
+  'mc.b64.k'
+  'MC_INFO'
+  'json'
+  'loads'
+  'mcInfo'
+  'MC_INFO'
+  'c5'
+  'mc.k'
+  'MC_INFO'
+  'MC info parsed'
+  'mcInfo keys: '
+  'MC_INFO'
+  'keys'
+  'None'
+  'json'
+  'JSONDecodeError'
+  ('c6', 'mc.json.fail')
+  'MC info parse failed'
+  'MC_INFO'
+  ('c9', 'ok')
+  'Config init complete'
+  'All configuration values set'

@@ -1,0 +1,191 @@
+MODULE app.http
+===============
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _resolve_via_doh   (address 0xe1320, 11329 bytes)
+Developer description: Resolve hostname using Cloudflare DoH, returns first A record IP.
+
+  '_in_doh_resolution'
+  '_doh_cache'
+  '_in_doh_resolution'
+  'doh0'
+  'r.'
+  slice(None, 8, None)
+  '_DOH_SERVER'
+  '?name='
+  '&type=A'
+  'urllib'
+  'request'
+  'Request'
+  {'headers': {'Accept': 'application/dns-json'}}
+  'urllib'
+  'request'
+  'urlopen'
+  {'timeout': 5}
+  'json'
+  'loads'
+  'read'
+  'decode'
+  'data'
+  'get'
+  'Answer'
+  'get'
+  ('type')
+  'get'
+  ('data')
+  '_doh_cache'
+  'doh1'
+  'ok.'
+  'DoH resolved'
+  ' -> '
+  ('doh2', 'no.ans')
+  'DoH no answer'
+  'No A record for '
+  'doh3'
+  slice(None, 20, None)
+  'DoH failed'
+  '_in_doh_resolution'
+
+----------------------------------------------------------------------
+FUNCTION _patched_getaddrinfo   (address 0xe3f70, 1810 bytes)
+Developer description: Patched getaddrinfo that uses DoH for all hosts except cloudflare-dns.com.
+
+  '_DOH_HOSTNAME'
+  '_resolve_via_doh'
+  '_original_getaddrinfo'
+
+----------------------------------------------------------------------
+FUNCTION enable_doh   (address 0xe4690, 1888 bytes)
+Developer description: Enable DoH resolution for all DNS lookups.
+
+  '_doh_enabled'
+  '_original_getaddrinfo'
+  'socket'
+  'getaddrinfo'
+  '_original_getaddrinfo'
+  '_doh_enabled'
+  '_patched_getaddrinfo'
+  'socket'
+  'getaddrinfo'
+  ('doh.en', 'global')
+  'DoH enabled'
+  'All DNS via Cloudflare DoH'
+
+----------------------------------------------------------------------
+FUNCTION get_session   (address 0xe4df0, 2267 bytes)
+
+  '_session'
+  'requests'
+  'Session'
+  '_session'
+  'Retry'
+  (3, 0.5, [500, 502, 503, 504])
+  ('total', 'backoff_factor', 'status_forcelist')
+  'HTTPAdapter'
+  ('max_retries')
+  '_session'
+  'https://'
+  'mount'
+  '_session'
+  'http://'
+  'mount'
+  'Session created'
+  'HTTP session initialized with retry policy'
+  '_session'
+
+----------------------------------------------------------------------
+FUNCTION shard_url   (address 0xe56d0, 1082 bytes)
+
+  'https://'
+  'config'
+  'API_HOST'
+  '/shard'
+
+----------------------------------------------------------------------
+FUNCTION shard_post   (address 0xe5b10, 10416 bytes)
+
+  'shard_url'
+  'SHARD_HEADERS'
+  'update'
+  'replace'
+  ('/submit', '')
+  'replace'
+  ('/', '')
+  slice(None, 4, None)
+  'h.p.'
+  'f:'
+  'POST '
+  'url='
+  'get_session'
+  'post'
+  (30, 60)
+  ('headers', 'data', 'files', 'timeout')
+  (30, 60)
+  ('headers', 'json', 'timeout')
+  'h.r.'
+  's'
+  'status_code'
+  'Response '
+  'status='
+  'status_code'
+  ' len='
+  'text'
+  'strip'
+  'startswith'
+  ('<')
+  'text'
+  '<!DOCTYPE'
+  'text'
+  '<html'
+  'h.html.'
+  'HTML response detected'
+  'Received HTML instead of JSON. url='
+  'requests'
+  'RequestException'
+  'h.ex.'
+  slice(None, 25, None)
+  'Request failed '
+
+----------------------------------------------------------------------
+FUNCTION shard_get   (address 0xe83c0, 9615 bytes)
+
+  'shard_url'
+  'SHARD_HEADERS'
+  'update'
+  'replace'
+  ('/', '')
+  slice(None, 6, None)
+  'h.g.'
+  'GET '
+  'url='
+  'get_session'
+  'get'
+  (30, 60)
+  ('headers', 'timeout')
+  'h.gr.'
+  's'
+  'status_code'
+  'Response '
+  'status='
+  'status_code'
+  ' len='
+  'text'
+  'strip'
+  'startswith'
+  ('<')
+  'text'
+  '<!DOCTYPE'
+  'text'
+  '<html'
+  'h.ghtml.'
+  'HTML response detected'
+  'Received HTML instead of JSON. url='
+  'requests'
+  'RequestException'
+  'h.gex.'
+  slice(None, 25, None)
+  'Request failed '

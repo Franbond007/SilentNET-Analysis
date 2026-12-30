@@ -1,0 +1,133 @@
+MODULE app.handlers.files
+=========================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION __init__   (address 0x89150, 1057 bytes)
+
+  'name'
+  'category'
+  'data'
+  'ready_for_upload'
+  'data'
+  'ready_for_upload'
+  '_load_from_path'
+
+----------------------------------------------------------------------
+FUNCTION _load_from_path   (address 0x89580, 6045 bytes)
+Developer description: Load file data from path. Zips directories with root folder preserved.
+
+  'rb'
+  'read'
+  'data'
+  'ready_for_upload'
+  'Failed to read file'
+  "Couldn't read file: "
+  ', probably locked. '
+  '_zip_folder'
+  'data'
+  'ready_for_upload'
+  'Failed to zip folder'
+  "Couldn't zip folder: "
+  'Invalid path type'
+  'Path is not a file or folder: '
+
+----------------------------------------------------------------------
+FUNCTION get_file_info   (address 0x8ad20, 1040 bytes)
+Developer description: Get file info dict for submission.
+
+  'name'
+  'fileName'
+  'category'
+  'fileType'
+  'value'
+  'fileSize'
+  'data'
+
+----------------------------------------------------------------------
+FUNCTION get_upload_dict   (address 0x8b130, 652 bytes)
+Developer description: Get dict for file upload.
+
+  'name'
+  'data'
+
+----------------------------------------------------------------------
+FUNCTION _zip_folder   (address 0x8b3c0, 9645 bytes)
+Developer description: Zip a folder with the root folder name preserved inside the archive.
+
+  'BytesIO'
+  'rstrip'
+  ('\\')
+  'zipfile'
+  'ZipFile'
+  'w'
+  'zipfile'
+  'ZIP_DEFLATED'
+  'walk'
+  'join'
+  'relpath'
+  'join'
+  'write'
+  'Failed to add file to zip'
+  ': '
+  'folder_path'
+  'getvalue'
+  'Zip folder failed'
+
+----------------------------------------------------------------------
+FUNCTION add   (address 0x8d970, 2282 bytes)
+
+  'ready_for_upload'
+  '_files'
+  'append'
+  'File added'
+  'name='
+  'name'
+  ' category='
+  'category'
+  'value'
+  ' size='
+  'data'
+
+----------------------------------------------------------------------
+FUNCTION add_from_path   (address 0x8e260, 1062 bytes)
+Developer description: Create and add a HitFile from a path.
+
+  'HitFile'
+  ('path')
+
+----------------------------------------------------------------------
+FUNCTION add_from_data   (address 0x8e690, 1062 bytes)
+Developer description: Create and add a HitFile from raw bytes.
+
+  'HitFile'
+  ('data')
+
+----------------------------------------------------------------------
+FUNCTION get_file_infos   (address 0x8eac0, 1302 bytes)
+Developer description: Get all file info dicts for submission.
+
+  '_files'
+  'get_file_info'
+
+----------------------------------------------------------------------
+FUNCTION get_files   (address 0x8efe0, 1302 bytes)
+Developer description: Get all files as upload dicts.
+
+  '_files'
+  'get_upload_dict'
+
+----------------------------------------------------------------------
+FUNCTION get_count   (address 0x8f500, 645 bytes)
+Developer description: Get count of collected files.
+
+  '_files'
+
+----------------------------------------------------------------------
+FUNCTION clear   (address 0x8f790, 665 bytes)
+Developer description: Clear all collected files.
+
+  '_files'

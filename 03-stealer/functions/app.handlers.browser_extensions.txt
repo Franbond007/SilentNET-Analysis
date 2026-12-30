@@ -1,0 +1,52 @@
+MODULE app.handlers.browser_extensions
+======================================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION _get_profiles   (address 0x59d50, 3358 bytes)
+Developer description: Get all profile directories for a browser.
+
+  'join'
+  'Default'
+  'startswith'
+  ('Profile ')
+  'join'
+  'browser_path'
+
+----------------------------------------------------------------------
+FUNCTION get_browser_extension_files   (address 0x5aa70, 9418 bytes)
+Developer description: Collect all browser wallet extension files.
+
+  ('e0', 'scan')
+  'BROWSER_PATHS'
+  slice(None, 4, None)
+  'e1'
+  '.p'
+  'join'
+  'replace'
+  (' ', '_')
+  'join'
+  'Local Extension Settings'
+  '_'
+  '.zip'
+  'WEB3'
+  ('path')
+  'ready_for_upload'
+  slice(None, 6, None)
+  'e2'
+  'Collected '
+  'browser='
+  ' profile='
+  'files'
+  'HitFileCategory'
+  'HitFile'
+  'WALLET_EXTENSIONS'
+  '_get_profiles'
+  'e9'
+  'n'
+  'files'
+  'Browser extensions collected'
+  'count='

@@ -1,0 +1,19 @@
+MODULE app.util.file
+====================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION get_browser_profiles   (address 0x11a5a0, 5093 bytes)
+Developer description: Get browser profile directories (Default, Profile 1, etc.).
+
+  'join'
+  'BROWSER_PROFILE_REGEX'
+  'match'
+  'BROWSER_PROFILE_REGEX'
+  'profiles'
+  'browser_path'
+  'Get profiles failed'
+  'profiles'

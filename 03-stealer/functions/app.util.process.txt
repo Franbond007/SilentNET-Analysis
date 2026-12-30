@@ -1,0 +1,73 @@
+MODULE app.util.process
+=======================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION __init__   (address 0x13ce80, 820 bytes)
+
+  'process_id'
+  'process_handle'
+
+----------------------------------------------------------------------
+FUNCTION launch_suspended   (address 0x13d1c0, 5537 bytes)
+Developer description: Launch a process in suspended state.
+
+  'STARTUPINFO'
+  'sizeof'
+  'STARTUPINFO'
+  'cb'
+  'PROCESS_INFORMATION'
+  'kernel32'
+  'CreateProcessW'
+  'CREATE_SUSPENDED'
+  'byref'
+  'kernel32'
+  'GetLastError'
+  'CreateProcess failed'
+  'path='
+  ' error='
+  'kernel32'
+  'CloseHandle'
+  'hThread'
+  'Process launched'
+  'pid='
+  'dwProcessId'
+  'SuspendedProcess'
+  'dwProcessId'
+  'hProcess'
+  'Launch suspended failed'
+
+----------------------------------------------------------------------
+FUNCTION terminate_process   (address 0x13e770, 719 bytes)
+Developer description: Terminate a process and close the handle.
+
+  'kernel32'
+  'TerminateProcess'
+  'kernel32'
+  'CloseHandle'
+
+----------------------------------------------------------------------
+FUNCTION pid_to_tag   (address 0x13ea40, 1974 bytes)
+Developer description: Convert PID to pipe name tag (same algorithm as Java).
+
+  'pid_to_tag.<locals>.rotl32'
+  'rotl32'
+  bigint(2779096485)
+  5
+  1013904242
+  11
+  469084129
+  17
+  bigint(2654435769)
+  23
+  '08X'
+
+----------------------------------------------------------------------
+FUNCTION rotl32   (address 0x13f200, 1586 bytes)
+
+  bigint(4294967295)
+  32
+  bigint(4294967295)

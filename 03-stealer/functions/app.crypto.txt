@@ -1,0 +1,66 @@
+MODULE app.crypto
+=================
+
+Names, texts and values used by each function, in machine code order.
+This is not source code. Branches and loops are not shown. Most logging calls are hidden.
+
+
+----------------------------------------------------------------------
+FUNCTION encrypt_submission   (address 0x25bb0, 9807 bytes)
+Developer description: Compress + encrypt dict payload with AES-256-GCM. Returns base64 string: nonce(12) || tag(16) || compressed_ciphertext
+
+  ('cr0', 'enc.start')
+  'json'
+  'dumps'
+  'encode'
+  ('utf-8')
+  'cr1'
+  'json.'
+  'Serialized payload'
+  'size='
+  'zlib'
+  'compress'
+  {'level': 1}
+  'cr2'
+  'zlib.'
+  '.'
+  '.0f'
+  '%'
+  'Compressed payload'
+  'size='
+  ' ratio='
+  '.1f'
+  '%'
+  'get_random_bytes'
+  (12)
+  'AES'
+  'new'
+  (bigint(3735928559), bigint(3405691582), 322376503, bigint(4277009102), 195948557, bigint(3735929054), bigint(3131961357), bigint(3405697037))
+  b''
+  'encrypt_submission.<locals>.<genexpr>'
+  '<genexpr>'
+  'AES'
+  'MODE_GCM'
+  ('nonce')
+  'encrypt_and_digest'
+  'cr3'
+  'aes.'
+  'Encrypted payload'
+  'ciphertext='
+  ' nonce='
+  'nonce'
+  ' tag='
+  'nonce'
+  'b64encode'
+  'decode'
+  ('ascii')
+  'cr4'
+  'b64.'
+  'Encoded payload'
+  'final_size='
+
+----------------------------------------------------------------------
+FUNCTION <genexpr>   (address 0x28200, 1657 bytes)
+
+  (4, 'big')
+  'to_bytes'
